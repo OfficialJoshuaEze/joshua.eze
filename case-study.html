@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Project Case Study — Joshua Eze</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #f2f1e8;
+      --ink: #090909;
+      --cream: #f2f1e8;
+      --lime: #c9ff47;
+      --muted: #6c6b62;
+      --line: rgba(9,9,9,0.1);
+      --card: #101010;
+      --radius: 24px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --container: 1120px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+
+    @supports not (overflow-x: clip) {
+      html,
+      body {
+        overflow-x: hidden;
+      }
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 450;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.26;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.055em;
+      line-height: 0.96;
+    }
+
+    .nav {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-inline: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(242,241,232,0.94);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+    }
+
+    .logo-mark {
+      width: 24px;
+      height: 24px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--lime);
+      font-size: 10px;
+    }
+
+    .back-link {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .hero {
+      position: relative;
+      padding: 64px 0 44px;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      right: -210px;
+      top: -210px;
+      background: var(--lime);
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.32;
+      pointer-events: none;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 30px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      border: 1px solid rgba(9,9,9,0.12);
+      background: rgba(255,255,255,0.28);
+      color: rgba(9,9,9,0.64);
+    }
+
+    .pill.dark {
+      background: #1c1c1c;
+      color: var(--lime);
+      border-color: rgba(255,255,255,0.08);
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 28px;
+      align-items: end;
+    }
+
+    .hero h1 {
+      margin-top: 20px;
+      font-size: clamp(42px, 12vw, 66px);
+      max-width: 820px;
+    }
+
+    .summary {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+      max-width: 620px;
+      margin-top: 22px;
+    }
+
+    .actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-weight: 800;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      letter-spacing: -0.025em;
+      transition: transform 0.22s var(--ease), background 0.22s var(--ease);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 12px 20px;
+    }
+
+    .btn-outline {
+      border: 1.5px solid rgba(9,9,9,0.16);
+      padding: 12px 20px;
+      background: rgba(255,255,255,0.25);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .stat-card {
+      background: var(--ink);
+      color: var(--cream);
+      border-radius: var(--radius);
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      right: -70px;
+      top: -70px;
+      border-radius: 50%;
+      background: var(--lime);
+      filter: blur(55px);
+      opacity: 0.16;
+    }
+
+    .stat-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.055em;
+      color: var(--lime);
+      position: relative;
+    }
+
+    .stat-label {
+      margin-top: 10px;
+      color: rgba(242,241,232,0.55);
+      font-size: 13px;
+      line-height: 1.5;
+      position: relative;
+    }
+
+    .section {
+      padding: 58px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-title {
+      font-size: clamp(34px, 10vw, 54px);
+      margin-bottom: 22px;
+    }
+
+    .content-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .panel {
+      background: rgba(255,255,255,0.35);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .panel.dark {
+      background: var(--ink);
+      color: var(--cream);
+      border-color: rgba(255,255,255,0.08);
+    }
+
+    .panel h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .panel p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .panel.dark p {
+      color: rgba(242,241,232,0.58);
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .list li {
+      list-style: none;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: rgba(9,9,9,0.045);
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .panel.dark .list li {
+      background: rgba(255,255,255,0.06);
+      color: rgba(242,241,232,0.64);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tech-tags span {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(9,9,9,0.07);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .panel.dark .tech-tags span {
+      background: rgba(255,255,255,0.07);
+      color: rgba(242,241,232,0.76);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .tech-tags span.accent {
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .quote-box {
+      background: var(--ink);
+      color: var(--cream);
+      border-radius: 28px;
+      padding: 30px 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-box::before {
+      content: '';
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      left: 50%;
+      top: -180px;
+      transform: translateX(-50%);
+      background: var(--lime);
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.2;
+    }
+
+    .quote-box h2 {
+      position: relative;
+      font-size: clamp(32px, 10vw, 58px);
+      margin-bottom: 18px;
+    }
+
+    .quote-box p {
+      position: relative;
+      color: rgba(242,241,232,0.58);
+      font-size: 14px;
+      line-height: 1.75;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    footer {
+      padding: 28px 0;
+      background: var(--ink);
+      color: rgba(242,241,232,0.42);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .container {
+        padding-inline: 22px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        width: auto;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 860px) {
+      .nav {
+        height: 72px;
+        padding-inline: 32px;
+      }
+
+      .logo {
+        font-size: 16px;
+      }
+
+      .hero {
+        padding: 86px 0 58px;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 48px;
+      }
+
+      .hero h1 {
+        font-size: clamp(62px, 7vw, 96px);
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .content-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .panel {
+        padding: 28px;
+      }
+
+      .section {
+        padding: 76px 0;
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .container {
+        padding-inline: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="nav">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">JE</span>
+      <span>JOSHUA.EZE</span>
+    </a>
+
+    <a href="index.html#projects" class="back-link">← Back</a>
+  </nav>
+
+  <header class="hero">
+    <div class="blob"></div>
+
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="pill" id="projectCategory">Case Study</span>
+          <h1 class="font-display" id="projectTitle">Project Case Study</h1>
+          <p class="summary" id="projectSummary"></p>
+
+          <div class="actions">
+            <a href="#" target="_blank" rel="noopener" class="btn btn-dark" id="liveLink">Visit Live Project →</a>
+            <a href="index.html#contact" class="btn btn-outline">Start a Similar Project</a>
+          </div>
+        </div>
+
+        <div class="panel dark">
+          <span class="pill dark">Project Snapshot</span>
+          <div class="tech-tags" id="snapshotTags"></div>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="statsGrid"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h2 class="font-display section-title">The value<br />behind the build.</h2>
+
+        <div class="content-grid">
+          <article class="panel">
+            <h3>Project Goal</h3>
+            <p id="projectGoal"></p>
+          </article>
+
+          <article class="panel">
+            <h3>Value Proposition</h3>
+            <p id="valueProposition"></p>
+          </article>
+
+          <article class="panel dark">
+            <h3>My Contribution</h3>
+            <ul class="list" id="contributionList"></ul>
+          </article>
+
+          <article class="panel dark">
+            <h3>Key Features</h3>
+            <ul class="list" id="featureList"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="quote-box">
+          <h2 class="font-display" id="caseStudyHeadline">Built with clarity.</h2>
+          <p id="caseStudyClosing"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Joshua Eze · Full-Stack Website Developer
+  </footer>
+
+  <script>
+    const caseStudies = {
+      "ojpay": {
+        title: "OJPay",
+        category: "Payment / Digital Services",
+        liveUrl: "https://ojpay.com.ng",
+        summary: "OJPay is a bill payment and digital service platform built around customer transactions, wallet activity, and simple access to everyday services.",
+        goal: "The goal was to create a dependable digital service platform where users can access essential bill payment services with a clean user experience, transaction flow, and customer-ready interface.",
+        valueProposition: "OJPay proves my ability to build transaction-focused systems that solve real problems. Even in its testing phase, the platform has processed over ₦3 million, showing strong early traction and real market usefulness.",
+        headline: "A payment platform already proving real demand.",
+        closing: "OJPay positions me as a builder who does not only design attractive interfaces, but also understands practical fintech flows, wallet logic, transaction trust, and the kind of systems people actually use.",
+        stats: [
+          { value: "₦3M+", label: "Processed during testing phase" },
+          { value: "Fintech", label: "Bills payment and digital services" },
+          { value: "Wallet", label: "Customer transaction flow" },
+          { value: "Live", label: "Real platform with real usage" }
+        ],
+        tags: ["Bills Payment", "Wallet System", "Dashboard", "Customer Flow", "PHP", "MySQL"],
+        contributions: [
+          "Planned and structured the platform experience around user transactions and service access.",
+          "Worked on the website and system interface to make payment actions easier to understand.",
+          "Built with attention to wallet activity, transaction confidence, and service presentation.",
+          "Focused on creating a reliable foundation that can grow beyond testing into broader usage."
+        ],
+        features: [
+          "User-facing digital service experience.",
+          "Wallet and payment-related transaction flow.",
+          "Service access for airtime, data, and bill-related actions.",
+          "Platform structure suitable for customer growth and operational tracking."
+        ]
+      },
+
+      "jovopay": {
+        title: "Jovopay",
+        category: "Fintech / Bills Payment",
+        liveUrl: "https://jovopay.com",
+        summary: "Jovopay is a digital bills payment platform focused on airtime, data, utility bills, customer wallets, and fast access to everyday digital services.",
+        goal: "The goal was to create a simple, useful, and scalable payment platform that allows users to perform everyday digital transactions with ease.",
+        valueProposition: "Jovopay demonstrates product ownership, fintech thinking, and the ability to build beyond client websites. The platform has processed about ₦800,000 within three months, showing early traction and validating the need for the product.",
+        headline: "A self-founded product with real transaction traction.",
+        closing: "Jovopay strengthens my positioning as a full-stack developer and founder — someone who can identify a problem, build the platform, manage the product direction, and improve it through real user activity.",
+        stats: [
+          { value: "₦800K", label: "Processed within three months" },
+          { value: "Founder", label: "Product created and owned" },
+          { value: "Bills", label: "Airtime, data and utilities" },
+          { value: "Growth", label: "Built for scaling usage" }
+        ],
+        tags: ["Fintech", "Bills Payment", "Wallet Funding", "PHP", "MySQL", "Product Strategy"],
+        contributions: [
+          "Founded and shaped the product direction from idea to usable platform.",
+          "Built and managed core platform flows around digital transactions.",
+          "Worked on the customer experience for airtime, data, utilities, and wallet-related activity.",
+          "Continued improving the product based on testing, usage, and business needs."
+        ],
+        features: [
+          "Airtime and data purchase flow.",
+          "Utility bill payment positioning.",
+          "Customer wallet and transaction structure.",
+          "Admin-ready foundation for managing users, payments, and platform activity."
+        ]
+      },
+
+      "kings-priest-network": {
+        title: "Kings & Priest Network",
+        category: "Ministry / Community Platform",
+        liveUrl: "https://kingsandpriestnetwork.com",
+        summary: "Kings & Priest Network is a ministry and community platform designed to communicate vision, structure, programs, membership, and digital presence with clarity.",
+        goal: "The goal was to create a strong digital home for a growing ministry network — a platform that communicates identity, gives members direction, and supports online visibility.",
+        valueProposition: "This project shows my ability to build beyond commercial platforms. It highlights how I help organizations, ministries, and communities create digital systems that make their message clearer, more accessible, and more professional.",
+        headline: "A digital platform built for vision, structure, and community.",
+        closing: "Kings & Priest Network positions me as a developer who understands brand trust, spiritual communities, content structure, and the need for platforms that feel organized, credible, and easy to connect with.",
+        stats: [
+          { value: "Ministry", label: "Community-focused platform" },
+          { value: "Brand", label: "Clear digital identity" },
+          { value: "Content", label: "Structured communication" },
+          { value: "Growth", label: "Built for expansion" }
+        ],
+        tags: ["Ministry Website", "Community", "Content Structure", "Membership", "Digital Presence"],
+        contributions: [
+          "Structured the website to communicate ministry identity, vision, and activities clearly.",
+          "Designed the experience to feel professional, welcoming, and easy to navigate.",
+          "Created a platform foundation that can support community updates, programs, and future expansion.",
+          "Focused on trust, clarity, and strong digital positioning."
+        ],
+        features: [
+          "Ministry and community presentation.",
+          "Clear sections for vision, activities, and public communication.",
+          "Professional website structure for credibility.",
+          "Expandable foundation for membership, updates, and programs."
+        ]
+      },
+
+      "pa-academy": {
+        title: "P&A Academy",
+        category: "Academy / Learning Portal",
+        liveUrl: "https://academy.paconsult.org",
+        summary: "P&A Academy is an academy platform created to support structured training, learning access, digital presentation, and educational visibility.",
+        goal: "The goal was to provide a professional academy platform where training programs, learning information, and academy activities can be presented clearly to students and stakeholders.",
+        valueProposition: "This project shows my ability to work on education-focused platforms where clarity, trust, structure, and accessibility matter. It also connects with my background as a technology instructor and academy lead.",
+        headline: "A learning platform shaped around clarity and trust.",
+        closing: "P&A Academy supports my positioning as a developer who understands both technology and education — building platforms that help people learn, engage, and access structured opportunities.",
+        stats: [
+          { value: "Academy", label: "Education-focused platform" },
+          { value: "Portal", label: "Structured learning access" },
+          { value: "Training", label: "Built for program visibility" },
+          { value: "Trust", label: "Professional presentation" }
+        ],
+        tags: ["Academy", "Learning Portal", "Website", "Training", "Education"],
+        contributions: [
+          "Structured the platform for clear academy presentation and learning access.",
+          "Focused on a professional design that builds confidence for students and stakeholders.",
+          "Created page flows that support training information, program details, and academy visibility.",
+          "Applied practical understanding from my experience as an instructor and tech academy lead."
+        ],
+        features: [
+          "Academy-focused landing and information structure.",
+          "Clear training and program presentation.",
+          "Student-friendly content organization.",
+          "Professional digital presence for education and learning."
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const projectKey = params.get("project") || "jovopay";
+    const project = caseStudies[projectKey] || caseStudies["jovopay"];
+
+    document.title = `${project.title} Case Study — Joshua Eze`;
+
+    document.getElementById("projectCategory").textContent = project.category;
+    document.getElementById("projectTitle").textContent = project.title;
+    document.getElementById("projectSummary").textContent = project.summary;
+    document.getElementById("projectGoal").textContent = project.goal;
+    document.getElementById("valueProposition").textContent = project.valueProposition;
+    document.getElementById("caseStudyHeadline").textContent = project.headline;
+    document.getElementById("caseStudyClosing").textContent = project.closing;
+
+    const liveLink = document.getElementById("liveLink");
+    liveLink.href = project.liveUrl;
+
+    const statsGrid = document.getElementById("statsGrid");
+    statsGrid.innerHTML = project.stats.map(stat => `
+      <article class="stat-card">
+        <div class="stat-value">${stat.value}</div>
+        <div class="stat-label">${stat.label}</div>
+      </article>
+    `).join("");
+
+    const snapshotTags = document.getElementById("snapshotTags");
+    snapshotTags.innerHTML = project.tags.map((tag, index) => `
+      <span class="${index === 0 ? 'accent' : ''}">${tag}</span>
+    `).join("");
+
+    const contributionList = document.getElementById("contributionList");
+    contributionList.innerHTML = project.contributions.map(item => `<li>${item}</li>`).join("");
+
+    const featureList = document.getElementById("featureList");
+    featureList.innerHTML = project.features.map(item => `<li>${item}</li>`).join("");
+  </script>
+</body>
+</html>
